@@ -28,20 +28,6 @@ body>div>div[style*="padding"]:not(:first-child){padding-left:28px!important;pad
 /* スクロールバーの幅で端末幅がずれないようにする（スクロールはできる） */
 html{scrollbar-width:none}
 html::-webkit-scrollbar{display:none}
-/* FV（タブレット）：1画面に収める。写真を上、コピーを中央に */
-body>div>div:first-child{height:740px!important}
-div[style*="padding:20px 28px;position:absolute"]{padding:14px 16px!important}
-div[style*="padding:20px 28px;position:absolute"] div[style*="font-size:14px;line-height:1.9"]{display:none!important}
-div[style*="padding:20px 28px;position:absolute"] div[style*="background:#f25c97"]{display:none!important}
-div[style*="padding:20px 28px;position:absolute"] a[style*="background:#e08000"]{padding:8px 20px!important}
-div[style*="padding:20px 28px;position:absolute"] a[style*="background:#e08000"] div[style*="font-size:26px"],div[style*="padding:20px 28px;position:absolute"] div[style*="background:#afcf0b"] div[style*="font-size:26px"]{font-size:20px!important}
-div[style*="width:60%;height:100%;clip-path"]{width:74%!important;height:300px!important;top:74px!important;right:0!important}
-div[style*="left:32px;top:178px"]{left:22px!important;top:124px!important;transform:scale(.7);transform-origin:0 0}
-div[style*="left:165px;top:243px"]{left:22px!important;top:250px!important;transform:scale(.7);transform-origin:0 0}
-div[style*="left:370px;top:178px"]{left:50%!important;margin-left:-250px;top:384px!important;transform:scale(.86)!important}
-div[style*="left:370px;top:560px"]{left:50%!important;margin-left:-250px;top:612px!important;transform:scale(.86)!important}
-div[style*="right:20px;top:520px"]{display:none!important}
-div[style*="right:24px;top:600px"]{right:auto!important;left:50%!important;margin-left:-170px;width:340px;justify-content:center;top:668px!important;transform:scale(.56)!important;transform-origin:50% 0!important}
 /* 文章は中央寄せ（箇条書き・表・注意書きは左のまま） */
 body>div>div:not(:first-child) p{text-align:center}
 h3,h4{text-align:center!important}
@@ -66,6 +52,8 @@ div[style*="margin-left:-48px;padding:44px 48px 44px 96px"]{margin-left:0!import
 div[style*="flex:0 0 340px;position:relative;margin-right:20px"]{margin:0 auto 30px!important}
 }
 @media (min-width:601px) and (max-width:1100px){
+/* FV（タブレット）：参考サイトと同じく、PCの配置のまま画面幅に合わせて縮小する（1画面に収まる） */
+body>div>div:first-child{zoom:var(--fvz,.6)}
 div[style*="flex:1 1 300px;min-width:0;position:relative"]{flex-basis:200px!important}
 div[style*="gap:40px 36px"]{gap:40px 16px!important}
 div[style*="padding:30px 40px 38px"]{padding:22px 18px 28px!important}
@@ -87,21 +75,25 @@ div[style*="border-radius:20px;padding:28px 32px"]>div[style*="flex:1 1 420px"]{
 body{letter-spacing:.04em}
 body>div>div[style*="padding"]:not(:first-child){padding-left:16px!important;padding-right:16px!important}
 body>div>div[style*="padding:96px"]{padding-top:60px!important;padding-bottom:60px!important}
-/* FV（SP）：参考サイトのSP版に合わせた配置。上にコピー、下に写真、写真の左にバッジ、下部に青帯、画面下に固定の予約バー */
+/* FV（SP）：参考サイトのSP版の配置。画面の高さに合わせて全体を縮め、必ず1画面に収める（--k＝画面の高さ÷844） */
 body{padding-bottom:62px}
-body>div>div:first-child{height:100svh!important;min-height:640px;max-height:860px}
+body>div>div:first-child{height:100svh!important;min-height:540px;max-height:860px}
 div[style*="padding:20px 28px;position:absolute"]{padding:10px 12px!important}
 div[style*="padding:20px 28px;position:absolute"] img{height:36px!important}
 div[style*="padding:20px 28px;position:absolute"] div[style*="background:#4c3b37"]{font-size:11px!important;padding:2px 12px!important;margin-top:4px!important}
+div[style*="padding:20px 28px;position:absolute"] div[style*="font-size:14px;line-height:1.9"]{display:none!important}
+div[style*="padding:20px 28px;position:absolute"] div[style*="background:#f25c97"]{display:none!important}
 div[style*="padding:20px 28px;position:absolute"] a[style*="background:#e08000"]{display:none!important}
 div[style*="padding:20px 28px;position:absolute"] div[style*="background:#afcf0b"]{padding:6px 14px!important;border-radius:16px!important}
+div[style*="padding:20px 28px;position:absolute"] div[style*="background:#afcf0b"] div[style*="font-size:26px"]{font-size:20px!important}
 div[style*="padding:20px 28px;position:absolute"] div[style*="background:#afcf0b"] div[style*="font-size:14px"]{font-size:11px!important}
-div[style*="left:370px;top:178px"]{top:98px!important;transform:scale(.8)!important}
-div[style*="width:60%;height:100%;clip-path"]{width:82%!important;top:auto!important;bottom:0!important;height:calc(100% - 372px)!important;min-height:300px}
+div[style*="left:370px;top:178px"]{left:50%!important;margin-left:-250px;top:max(72px,calc(98px*var(--k,1)))!important;transform:scale(calc(.8*var(--k,1)))!important}
+div[style*="width:60%;height:100%;clip-path"]{width:82%!important;top:auto!important;bottom:0!important;height:calc(100% - 372px*var(--k,1))!important}
 div[style*="width:60%;height:100%;clip-path"] img{object-position:62% 30%!important}
-div[style*="left:32px;top:178px"]{left:6px!important;top:auto!important;bottom:160px;transform:scale(.66)}
-div[style*="left:165px;top:243px"]{left:88px!important;top:auto!important;bottom:94px;transform:scale(.66)}
-div[style*="left:370px;top:560px"]{top:auto!important;bottom:80px;margin-left:-226px;transform:scale(.7)!important}
+div[style*="left:32px;top:178px"]{left:6px!important;top:auto!important;bottom:calc(332px*var(--k,1) - 172px);transform:scale(calc(.66*var(--k,1)));transform-origin:0 0}
+div[style*="left:165px;top:243px"]{left:calc(88px*var(--k,1))!important;top:auto!important;bottom:calc(266px*var(--k,1) - 172px);transform:scale(calc(.66*var(--k,1)));transform-origin:0 0}
+div[style*="left:370px;top:560px"]{left:50%!important;top:auto!important;bottom:calc(134px*var(--k,1) - 54px);margin-left:-226px;transform:scale(calc(.7*var(--k,1)))!important}
+div[style*="right:20px;top:520px"]{display:none!important}
 div[style*="right:24px;top:600px"]{display:none!important}
 .sp-fixbar{display:flex!important}
 /* 見出し */
@@ -209,6 +201,10 @@ div[style*="border-radius:12px;padding:24px 28px;font-size:13px"]{padding:16px!i
 }
 /* RESP-END */
 </style>
+<script>
+// FVを1画面に収めるための倍率。--fvz＝画面幅÷1280（タブレット）、--k＝画面の高さ÷844（SP）
+(function(){function f(){var r=document.documentElement.style;r.setProperty("--fvz",Math.min(1,innerWidth/1280));r.setProperty("--k",Math.max(.66,Math.min(1,innerHeight/844)))}f();addEventListener("resize",f)})();
+</script>
 </head>
 <body>
 <div style="width:100%;background:#fff;color:#4c3b37">
